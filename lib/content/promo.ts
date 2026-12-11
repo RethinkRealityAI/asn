@@ -31,7 +31,7 @@ export const HOLIDAY_TAX_PROMO = {
   /** The automatic discount configured in Shopify. 0.15 / 1.15 = 13.043%. */
   discountPercent: DISCOUNT_PERCENT,
   /** Inclusive start, exclusive end. Ends after Dec 25, Eastern time. */
-  startsAt: "2026-12-11T00:00:00-05:00",
+  startsAt: "2026-12-10T21:00:00-05:00",
   endsAt: "2026-12-26T00:00:00-05:00",
   bar: {
     long: "Our Christmas gift: we cover the tax on orders of $60+ · Until Dec 25",

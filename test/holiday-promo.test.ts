@@ -26,6 +26,7 @@ describe("HOLIDAY_TAX_PROMO window", () => {
     expect(isHolidayTaxPromoActive(new Date("2026-12-25T23:59:00-05:00"))).toBe(true);
     expect(isHolidayTaxPromoActive(new Date("2026-12-26T00:00:00-05:00"))).toBe(false);
     expect(isHolidayTaxPromoActive(new Date("2026-12-01T12:00:00-05:00"))).toBe(false);
+    expect(isHolidayTaxPromoActive(new Date("2026-12-10T21:30:00-05:00"))).toBe(true);
   });
 });
 
