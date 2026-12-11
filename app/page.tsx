@@ -24,6 +24,7 @@ import type { AccentDecor } from "@/components/motion/AccentCorners";
 import { CraftBand } from "@/components/home/CraftBand";
 import { HomelandBand } from "@/components/home/HomelandBand";
 import { MediaTeaser } from "@/components/home/MediaTeaser";
+import { HolidaySnowfall } from "@/components/promo/HolidaySnowfall";
 import { STORES } from "@/lib/content/stores";
 import { store } from "@/lib/shopify";
 
@@ -68,6 +69,7 @@ export default async function Home() {
 
   return (
     <>
+      <HolidaySnowfall />
       <ImageHero />
       <CollectionsSection cards={cards} hasMore={hasMore} />
       <CraftBand />

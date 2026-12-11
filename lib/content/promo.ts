@@ -35,8 +35,25 @@ export const HOLIDAY_TAX_PROMO = {
   endsAt: "2026-12-26T00:00:00-05:00",
   bar: {
     long: "Our Christmas gift: we cover the tax on orders of $60+ · Until Dec 25",
-    short: "We cover the tax on orders $60+",
+    /** The offer on its own, shown after the "Our Christmas gift:" lead-in. */
+    offer: "we cover the tax on orders of $60+",
+    short: "We cover the tax on $60+",
   },
+  /** Short, scannable points for the details modal and the terms box. */
+  highlights: [
+    {
+      title: "Orders of $60 or more",
+      body: "Any Canadian order with a product subtotal of $60+ qualifies. No code needed.",
+    },
+    {
+      title: `${DISCOUNT_PERCENT}% off at checkout`,
+      body: "Applied automatically, sized so no province pays more than the shelf price.",
+    },
+    {
+      title: "Until December 25",
+      body: "Ends Christmas Day at 11:59 pm Eastern. Shop early for gifts.",
+    },
+  ],
   terms: [
     "From now until December 25 (11:59 pm Eastern), we cover the tax on Canadian orders with a product subtotal of $60 or more.",
     `It's applied automatically at checkout as a ${DISCOUNT_PERCENT}% discount, sized to the highest sales tax rate in Canada (15%), so in every province the products cost no more than the shelf price, and in most a little less. Checkout still shows a tax line because we're required to charge it; the discount is what pays for it.`,

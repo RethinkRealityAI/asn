@@ -83,3 +83,30 @@ describe("one source of truth", () => {
     expect(read("app/policies/page.tsx")).toContain("HOLIDAY_TAX_PROMO");
   });
 });
+
+describe("festive round 2", () => {
+  it("the banner opens a details modal instead of sending people to another page", () => {
+    const bar = read("components/promo/HolidayPromoBar.tsx");
+    expect(bar).toContain("HolidayOfferDialog");
+    expect(bar).not.toContain('href="/policies#holiday-offer"');
+  });
+  it("the modal reads the shared config and links to the full fine print", () => {
+    const dlg = read("components/promo/HolidayOfferDialog.tsx");
+    expect(dlg).toContain("HOLIDAY_TAX_PROMO");
+    expect(dlg).toContain("/policies#holiday-offer");
+  });
+  it("has short highlights for the modal and terms box", () => {
+    expect(HOLIDAY_TAX_PROMO.highlights.length).toBeGreaterThanOrEqual(3);
+    const text = HOLIDAY_TAX_PROMO.highlights.map((h) => `${h.title} ${h.body}`).join(" ");
+    expect(text).toContain("$60");
+    expect(text).toContain(`${HOLIDAY_TAX_PROMO.discountPercent}%`);
+  });
+  it("the homepage plays a short snowfall that honours reduced motion", () => {
+    expect(read("app/page.tsx")).toContain("HolidaySnowfall");
+    const snow = read("components/promo/HolidaySnowfall.tsx");
+    expect(snow).toContain("usePrefersReducedMotion");
+    const ms = Number(snow.match(/SNOW_MS\s*=\s*([\d_]+)/)?.[1].replace(/_/g, ""));
+    expect(ms).toBeGreaterThan(0);
+    expect(ms).toBeLessThanOrEqual(6000);
+  });
+});
