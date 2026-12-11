@@ -14,6 +14,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/components/cart/CartProvider";
 import { CheckoutButton } from "@/components/cart/CheckoutButton";
+import { HolidayTaxNudge } from "@/components/promo/HolidayTaxNudge";
 import { PICKUP } from "@/lib/content/pickup";
 import { CHECKOUT_CONTACT } from "@/lib/content/checkout";
 import { cn } from "@/lib/utils";
@@ -166,6 +167,9 @@ export function CartPageClient() {
                   Calculated at checkout
                 </span>
               </div>
+
+              {/* Christmas offer: how close the cart is to "we cover the tax" */}
+              <HolidayTaxNudge subtotal={subtotalAmount} />
 
               {/* Divider + Total */}
               <div className="border-t border-espresso/10 pt-3">

@@ -34,6 +34,7 @@ import { AboutMenu } from "@/components/about/AboutMenu";
 import { usePrefersReducedMotion } from "@/lib/motion/use-reduced-motion";
 import { WARM, DUR } from "@/lib/motion/easings";
 import { useCart } from "@/components/cart/useCart";
+import { HolidayPromoBar } from "@/components/promo/HolidayPromoBar";
 
 /** Nav links rendered before the About dropdown. */
 const NAV_LEFT = [{ label: "Shop", href: "/shop" }];
@@ -76,12 +77,13 @@ export function Header() {
       <header className="fixed inset-x-0 top-0 z-40 flex flex-col">
 
         {/* ── Promo bar ──────────────────────────────────────────────── */}
-        <div className="relative z-10 bg-espresso text-cream">
+        {/* Shows the Christmas tax offer while it runs, else the brand line. */}
+        <HolidayPromoBar>
           <p className="mx-auto max-w-7xl px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] truncate sm:tracking-[0.22em]">
             Handcrafted in Barrie, Ontario
             <span className="hidden sm:inline"> &nbsp;·&nbsp; Cold-pressed &amp; cruelty-free &nbsp;·&nbsp; Made in Canada 🍁</span>
           </p>
-        </div>
+        </HolidayPromoBar>
 
         {/* ── Main nav row ───────────────────────────────────────────── */}
         <div className="relative">
