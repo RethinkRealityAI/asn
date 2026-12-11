@@ -114,7 +114,7 @@ export default function RootLayout({
           <Header />
 
           {/* Page content */}
-          <main className="flex-1 relative z-10">
+          <main className="flex-1 relative z-10 pt-[var(--promo-extra,0px)]">
             {children}
           </main>
 
