@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AccentCorners } from "@/components/motion/AccentCorners";
+import { HolidayOfferTerms } from "@/components/promo/HolidayOfferTerms";
+import { HOLIDAY_TAX_PROMO } from "@/lib/content/promo";
 
 export const metadata: Metadata = {
   title: "Policies",
@@ -63,6 +65,7 @@ export default function PoliciesPage() {
       {/* Sections */}
       <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:px-12">
         <div className="space-y-12">
+          <HolidayOfferTerms terms={HOLIDAY_TAX_PROMO.terms} />
           {SECTIONS.map((s) => (
             <div key={s.id} id={s.id} className="scroll-mt-32">
               <h2 className="font-display text-2xl font-semibold text-espresso">{s.title}</h2>

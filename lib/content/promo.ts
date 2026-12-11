@@ -1,0 +1,59 @@
+/**
+ * Christmas 2026 promo: we cover the tax on orders of $60+.
+ *
+ * Shopify cannot switch tax off by order size, and a GST/HST registrant must
+ * still charge and remit tax. So the promo is an AUTOMATIC Shopify discount
+ * ("Christmas: we cover the tax", minimum purchase $60) sized so that the
+ * discounted subtotal plus tax equals the sticker subtotal for the covered
+ * rate: discount = rate / (1 + rate), rounded up so the shopper is never
+ * charged a cent over. Checkout therefore still shows a tax line; the copy
+ * says so, so it never reads as a bait-and-switch.
+ *
+ * The banner, cart nudges and policies page all read this one object. The
+ * date window is checked in the browser (pages are statically built), so the
+ * banner switches itself off after Christmas without a redeploy. The Shopify
+ * discount carries the same end date; change both together.
+ */
+/** Change this (and the Shopify discount) together. */
+const DISCOUNT_PERCENT = 11.51;
+
+export const HOLIDAY_TAX_PROMO = {
+  id: "xmas-2026-tax",
+  /** Minimum product subtotal, CAD. Shopify's minimum purchase is inclusive. */
+  threshold: 60,
+  /** The tax rate the discount fully covers (13% Ontario HST). */
+  coveredTaxRate: 0.13,
+  /** The automatic discount configured in Shopify. 0.13 / 1.13 = 11.504%. */
+  discountPercent: DISCOUNT_PERCENT,
+  /** Inclusive start, exclusive end. Ends after Dec 25, Eastern time. */
+  startsAt: "2026-12-11T00:00:00-05:00",
+  endsAt: "2026-12-26T00:00:00-05:00",
+  bar: {
+    long: "Our Christmas gift: we cover the tax on orders of $60+ · Until Dec 25",
+    short: "We cover the tax on orders $60+",
+  },
+  terms: [
+    "From now until December 25 (11:59 pm Eastern), we cover the tax on Canadian orders with a product subtotal of $60 or more.",
+    `It's applied automatically at checkout as a ${DISCOUNT_PERCENT}% discount, which equals the 13% Ontario HST, so the products in an Ontario order cost exactly the shelf price. Checkout still shows a tax line because we're required to charge it; the discount is what pays for it. In provinces with a different rate the discount stays at ${DISCOUNT_PERCENT}%.`,
+    "Tax on the shipping charge isn't covered. The offer can't be combined with other discount codes.",
+  ],
+} as const;
+
+export function isHolidayTaxPromoActive(now: Date = new Date()): boolean {
+  const t = now.getTime();
+  return (
+    t >= new Date(HOLIDAY_TAX_PROMO.startsAt).getTime() &&
+    t < new Date(HOLIDAY_TAX_PROMO.endsAt).getTime()
+  );
+}
+
+export function holidayTaxProgress(subtotal: number): {
+  qualifies: boolean;
+  remaining: number;
+} {
+  const remaining = Math.max(
+    0,
+    Math.round((HOLIDAY_TAX_PROMO.threshold - subtotal) * 100) / 100,
+  );
+  return { qualifies: remaining === 0, remaining };
+}

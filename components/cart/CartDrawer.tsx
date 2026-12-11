@@ -26,6 +26,7 @@ import Link from "next/link";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useCart } from "./CartProvider";
 import { CheckoutButton } from "./CheckoutButton";
+import { HolidayTaxNudge } from "@/components/promo/HolidayTaxNudge";
 import { PICKUP } from "@/lib/content/pickup";
 import { CHECKOUT_CONTACT } from "@/lib/content/checkout";
 import { usePrefersReducedMotion } from "@/lib/motion/use-reduced-motion";
@@ -243,6 +244,9 @@ export function CartDrawer() {
                     </span>
                   </span>
                 </div>
+
+                {/* Christmas offer: how close the cart is to "we cover the tax" */}
+                <HolidayTaxNudge subtotal={subtotal.amount} />
 
                 {/* Shipping is the default; local pickup offered as an alternative */}
                 <p className="text-xs text-espresso/50">
