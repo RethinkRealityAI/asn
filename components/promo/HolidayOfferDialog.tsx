@@ -49,7 +49,7 @@ export function HolidayOfferDialog({
             Our Christmas gift to you
           </p>
           <DialogTitle className="mt-2 font-display text-[1.75rem] font-semibold leading-tight text-white sm:text-3xl">
-            We cover the tax on orders of ${HOLIDAY_TAX_PROMO.threshold}+
+            {HOLIDAY_TAX_PROMO.discountPercent}% off orders of ${HOLIDAY_TAX_PROMO.threshold}+
           </DialogTitle>
 
           <DialogClose
@@ -65,7 +65,7 @@ export function HolidayOfferDialog({
         {/* Highlights */}
         <div className="space-y-3 px-6 pt-6">
           <DialogDescription className="sr-only">
-            How the Christmas tax offer works, and its terms.
+            How the Christmas offer works, and its terms.
           </DialogDescription>
           {HOLIDAY_TAX_PROMO.highlights.map((h, i) => (
             <div key={h.title} className="flex gap-3 rounded-2xl border border-espresso/8 bg-[#FCFAF6] p-3.5">
@@ -86,8 +86,7 @@ export function HolidayOfferDialog({
           ))}
 
           <p className="px-1 pt-1 text-xs leading-relaxed text-espresso/60">
-            Checkout still shows a tax line because we&apos;re required to charge it; the discount is
-            what pays for it. Tax on shipping isn&apos;t covered, and the offer can&apos;t be combined
+            Shipping and tax are calculated on the discounted total. The offer can&apos;t be combined
             with other discount codes.
           </p>
         </div>

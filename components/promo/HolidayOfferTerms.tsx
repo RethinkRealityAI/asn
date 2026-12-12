@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The Christmas tax offer's full terms on /policies (the modal's "Read the
+ * The Christmas offer's full terms on /policies (the modal's "Read the
  * full fine print" link lands here). A festive card: evergreen header with
  * the offer and three highlight chips, then the plain-language terms.
  * Rendered only while the offer runs, so expired terms never linger.
@@ -37,7 +37,7 @@ export function HolidayOfferTerms({ terms }: { terms: readonly string[] }) {
           </p>
         </div>
         <h2 id="holiday-offer-title" className="mt-3 max-w-md font-display text-2xl font-semibold leading-tight sm:text-[1.75rem]">
-          Our gift to you: we cover the tax
+          Our gift to you: {HOLIDAY_TAX_PROMO.discountPercent}% off
         </h2>
         <ul className="mt-5 flex flex-wrap gap-2">
           {HOLIDAY_TAX_PROMO.highlights.map((h) => (

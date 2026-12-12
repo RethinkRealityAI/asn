@@ -3,7 +3,7 @@
 /**
  * HolidayPromoBar: the festive strip at the very top of the header.
  *
- * While the Christmas tax promo runs it shows the offer on an evergreen band
+ * While the Christmas promo runs it shows the offer on an evergreen band
  * with a soft snow texture, holly and a twinkling star. It is a little taller
  * than the everyday strip, so it publishes the extra height as the
  * --promo-extra CSS variable, which <main> adds to its top padding; content

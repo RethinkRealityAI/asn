@@ -1,11 +1,10 @@
 /**
- * Christmas "we cover the tax" promo (orders of $60+).
+ * Christmas promo: a flat 10% off orders of $60+ (automatic Shopify discount).
  *
- * Shopify cannot switch tax off by order size, and a GST/HST registrant must
- * still charge tax. So the promo is an automatic Shopify discount sized so the
- * discounted subtotal plus tax lands at (never above) the sticker subtotal.
- * These tests pin that math, the date window, and that the banner and cart
- * nudges all read one shared config instead of inlining their own copy.
+ * The client dropped the earlier "we cover the tax" framing for a plain 10%
+ * discount. These tests pin the percent, the date window, that no copy still
+ * promises tax coverage, and that the banner and cart nudges all read one
+ * shared config instead of inlining their own copy.
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -18,7 +17,6 @@ import {
 
 const ROOT = path.resolve(__dirname, "..");
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
-const cents = (n: number) => Math.round(n * 100) / 100;
 
 describe("HOLIDAY_TAX_PROMO window", () => {
   it("is active during the promo and off after Christmas Day (Eastern time)", () => {
@@ -44,31 +42,38 @@ describe("holidayTaxProgress", () => {
   });
 });
 
-describe("discount math", () => {
-  it("brings the target-rate total to the sticker price, never above, within 0.1%", () => {
-    const pct = HOLIDAY_TAX_PROMO.discountPercent / 100;
-    const rate = HOLIDAY_TAX_PROMO.coveredTaxRate;
-    for (let s = HOLIDAY_TAX_PROMO.threshold; s <= 1000; s += 0.37) {
-      const sub = cents(s);
-      const discounted = cents(sub - cents(sub * pct));
-      const total = cents(discounted + cents(discounted * rate));
-      expect(total).toBeLessThanOrEqual(sub);
-      expect(total).toBeGreaterThanOrEqual(cents(sub * 0.999));
+describe("discount", () => {
+  it("is a flat 10%, matching the Shopify automatic discount", () => {
+    expect(HOLIDAY_TAX_PROMO.discountPercent).toBe(10);
+    expect("coveredTaxRate" in HOLIDAY_TAX_PROMO).toBe(false);
+  });
+  it("no longer promises to cover tax anywhere a shopper reads", () => {
+    const files = [
+      "lib/content/promo.ts",
+      "components/promo/HolidayPromoBar.tsx",
+      "components/promo/HolidayOfferDialog.tsx",
+      "components/promo/HolidayOfferTerms.tsx",
+      "components/promo/HolidayTaxNudge.tsx",
+    ];
+    for (const f of files) {
+      expect(read(f).toLowerCase(), f).not.toMatch(/cover(s|ed)? the tax|tax-covered/);
     }
   });
 });
 
 describe("promo copy", () => {
-  it("names the threshold, the tax and the end date", () => {
+  it("names the threshold, the 10% and the end date", () => {
     const all = `${HOLIDAY_TAX_PROMO.bar.long} ${HOLIDAY_TAX_PROMO.bar.short}`;
     expect(all).toContain("$60");
-    expect(all.toLowerCase()).toContain("tax");
+    expect(HOLIDAY_TAX_PROMO.bar.long).toContain("10% off");
+    expect(HOLIDAY_TAX_PROMO.bar.short).toContain("10% off");
     expect(HOLIDAY_TAX_PROMO.bar.long).toMatch(/Dec 25/);
   });
-  it("is honest that it is a discount and that shipping tax still applies", () => {
+  it("terms say it's automatic, how tax and shipping work, and no stacking", () => {
     const terms = HOLIDAY_TAX_PROMO.terms.join(" ").toLowerCase();
-    expect(terms).toContain("discount");
+    expect(terms).toContain("automatic");
     expect(terms).toContain("shipping");
+    expect(terms).toContain("combined");
     expect(terms).toContain(`${HOLIDAY_TAX_PROMO.discountPercent}%`);
   });
 });
