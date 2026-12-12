@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Client-side state for the Christmas tax promo.
+ * Client-side state for the Christmas promo.
  *
  * Pages are statically built, so whether the promo is running has to be
  * decided in the browser, not at build time. useSyncExternalStore gives a
